@@ -17,17 +17,14 @@
     <meta name="twitter:image" content="./tautik-das.jpg" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
 
-    <!-- Ensure fallback gallery is visible without clobbering site styles -->
     <style>
-      /* Do NOT use `all: unset` — that removed important layout rules and caused overlays. */
-      #static-assets { display:block; padding:20px; max-width:900px; margin:0 auto; font-family:Manrope,system-ui,Arial,sans-serif; position:relative; z-index:1; }
+      /* Targeted fallback styles only (won't reset global rules) */
+      #static-assets { display:block; padding:20px; max-width:1100px; margin:0 auto; font-family:Manrope,system-ui,Arial,sans-serif; position:relative; z-index:1; }
       #static-assets .gallery { display:flex; gap:12px; flex-wrap:wrap; align-items:flex-start; }
-      #static-assets figure { margin:0; }
-      /* Images forced visible but keep normal flow (no absolute positioning) */
-      #static-assets img { display:block !important; opacity:1 !important; visibility:visible !important; max-width:220px !important; height:auto !important; border-radius:8px !important; }
+      #static-assets figure { margin:0; width:calc(33.333% - 8px); min-width:160px; }
+      #static-assets img { display:block !important; width:100% !important; height:auto !important; opacity:1 !important; visibility:visible !important; position:static !important; float:none !important; border-radius:8px !important; }
       #static-assets figcaption { font-size:0.85rem; margin-top:6px; text-align:center; }
-      /* PDF embed fallback styles */
-      #certificate-embed { width:100%; height:600px; border:1px solid #e6e6e6; margin-top:12px; }
+      #certificate-embed { display:block; width:100%; height:600px; border:1px solid #e6e6e6; margin-top:12px; }
     </style>
 
     <script type="application/ld+json">
@@ -45,20 +42,22 @@
     <link rel="stylesheet" crossorigin href="./index-DXgIkfuH.css">
   </head>
   <body>
-    <!-- Static fallback gallery & PDF link (placed before app root so it's less likely to be removed) -->
-    <section id="static-assets">
+    <div id="root"></div>
+
+    <!-- Static fallback gallery placed AFTER the app root so it renders last and is less likely to be hidden -->
+    <section id="static-assets" aria-label="Fallback portfolio images">
       <h2 style="font-size:1.25rem;margin-bottom:0.5rem">Portfolio images</h2>
       <div class="gallery">
         <figure>
-          <img src="./tautik-das.jpg" alt="Tautik Das" />
+          <img src="./tautik-das.jpg" alt="Tautik Das" style="display:block;width:100%;height:auto;position:static;float:none;" />
           <figcaption>Tautik Das</figcaption>
         </figure>
         <figure>
-          <img src="./finwise.jpg" alt="Finwise project" />
+          <img src="./finwise.jpg" alt="Finwise project" style="display:block;width:100%;height:auto;position:static;float:none;" />
           <figcaption>Finwise</figcaption>
         </figure>
         <figure>
-          <img src="./kirana.jpg" alt="Kirana project" />
+          <img src="./kirana.jpg" alt="Kirana project" style="display:block;width:100%;height:auto;position:static;float:none;" />
           <figcaption>Kirana</figcaption>
         </figure>
       </div>
@@ -68,7 +67,7 @@
         <a id="certificate-link" href="./css-certificate.pdf" target="_blank" rel="noopener noreferrer" download style="color:#0366d6;">Open the CSS certificate (PDF)</a>
       </p>
 
-      <!-- Embedded PDF fallback (will show inside the page if supported) -->
+      <!-- Embedded PDF fallback -->
       <object id="certificate-embed" data="./css-certificate.pdf" type="application/pdf">
         <p>Your browser does not support embedded PDFs. <a href="./css-certificate.pdf" target="_blank">Open the PDF in a new tab</a>.</p>
       </object>
@@ -78,18 +77,34 @@
       </noscript>
     </section>
 
-    <div id="root"></div>
-
     <script>
-      // Ensure the PDF link opens directly (bypass SPA/router that might fetch as text)
+      // Force inline styles on fallback images at runtime to override any later CSS rules
       document.addEventListener('DOMContentLoaded', function () {
-        var el = document.getElementById('certificate-link');
-        if (!el) return;
-        el.addEventListener('click', function (ev) {
-          // open the file in a new tab via window.open to avoid in-app fetch handling
-          ev.preventDefault();
-          window.open(el.href, '_blank', 'noopener');
+        var imgs = document.querySelectorAll('#static-assets img');
+        imgs.forEach(function (img) {
+          img.style.setProperty('display', 'block', 'important');
+          img.style.setProperty('width', '100%', 'important');
+          img.style.setProperty('height', 'auto', 'important');
+          img.style.setProperty('position', 'static', 'important');
+          img.style.setProperty('float', 'none', 'important');
+          img.style.setProperty('opacity', '1', 'important');
+          img.style.setProperty('visibility', 'visible', 'important');
         });
+
+        // Also ensure the embedded PDF is visible
+        var embed = document.getElementById('certificate-embed');
+        if (embed) {
+          embed.style.display = 'block';
+        }
+
+        // Ensure certificate link opens in a new tab (avoid SPA interception)
+        var el = document.getElementById('certificate-link');
+        if (el) {
+          el.addEventListener('click', function (ev) {
+            ev.preventDefault();
+            window.open(el.href, '_blank', 'noopener');
+          });
+        }
       });
     </script>
   </body>
