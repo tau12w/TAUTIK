@@ -16,6 +16,23 @@
     <meta name="twitter:description" content="Your Vision, Built for the Web. Explore the work of student web developer Tautik Das." />
     <meta name="twitter:image" content="./tautik-das.jpg" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+    <!-- Force static assets visible in case JS/CSS hides them -->
+    <style>
+      /* Make sure fallback gallery images are visible even if other styles set img.hidden or opacity */
+      #static-assets, #static-assets * {
+        all: unset; /* remove inherited problematic styles */
+        box-sizing: border-box;
+      }
+      #static-assets { display:block; padding:20px; max-width:900px; margin:0 auto; font-family:Manrope,system-ui,Arial,sans-serif; }
+      #static-assets img { display:block !important; opacity:1 !important; visibility:visible !important; max-width:220px !important; height:auto !important; border-radius:8px !important; }
+      #static-assets figure { margin:0; }
+      #static-assets figcaption { font-size:0.85rem; margin-top:6px; text-align:center; }
+      #static-assets .gallery { display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+      /* PDF embed fallback styles */
+      #certificate-embed { width:100%; height:600px; border:1px solid #e6e6e6; margin-top:12px; }
+    </style>
+
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -31,34 +48,52 @@
     <link rel="stylesheet" crossorigin href="./index-DXgIkfuH.css">
   </head>
   <body>
-    <div id="root"></div>
-
-    <!-- Static fallback gallery & PDF link: helps when JS references incorrect paths or for users without JS -->
-    <section id="static-assets" style="padding:20px;max-width:900px;margin:0 auto;font-family:Manrope,system-ui,Arial,sans-serif;">
+    <!-- Static fallback gallery & PDF link (placed before app root so it's less likely to be removed) -->
+    <section id="static-assets">
       <h2 style="font-size:1.25rem;margin-bottom:0.5rem">Portfolio images</h2>
-      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
-        <figure style="margin:0">
-          <img src="./tautik-das.jpg" alt="Tautik Das" style="max-width:220px;height:auto;display:block;border-radius:8px;" />
-          <figcaption style="font-size:0.85rem;margin-top:6px;text-align:center">Tautik Das</figcaption>
+      <div class="gallery">
+        <figure>
+          <img src="./tautik-das.jpg" alt="Tautik Das" />
+          <figcaption>Tautik Das</figcaption>
         </figure>
-        <figure style="margin:0">
-          <img src="./finwise.jpg" alt="Finwise project" style="max-width:220px;height:auto;display:block;border-radius:8px;" />
-          <figcaption style="font-size:0.85rem;margin-top:6px;text-align:center">Finwise</figcaption>
+        <figure>
+          <img src="./finwise.jpg" alt="Finwise project" />
+          <figcaption>Finwise</figcaption>
         </figure>
-        <figure style="margin:0">
-          <img src="./kirana.jpg" alt="Kirana project" style="max-width:220px;height:auto;display:block;border-radius:8px;" />
-          <figcaption style="font-size:0.85rem;margin-top:6px;text-align:center">Kirana</figcaption>
+        <figure>
+          <img src="./kirana.jpg" alt="Kirana project" />
+          <figcaption>Kirana</figcaption>
         </figure>
       </div>
 
       <h3 style="margin-top:18px;font-size:1rem">Certificate (PDF)</h3>
       <p style="margin:6px 0 0">
-        <a href="./css-certificate.pdf" target="_blank" rel="noopener noreferrer" style="color:#0366d6;">Open the CSS certificate (PDF)</a>
+        <a id="certificate-link" href="./css-certificate.pdf" target="_blank" rel="noopener noreferrer" download style="color:#0366d6;">Open the CSS certificate (PDF)</a>
       </p>
+
+      <!-- Embedded PDF fallback (will show inside the page if supported) -->
+      <object id="certificate-embed" data="./css-certificate.pdf" type="application/pdf">
+        <p>Your browser does not support embedded PDFs. <a href="./css-certificate.pdf" target="_blank">Open the PDF in a new tab</a>.</p>
+      </object>
 
       <noscript style="display:block;margin-top:12px;background:#fffbea;padding:10px;border-radius:6px;border:1px solid #f0e6b8">
         JavaScript is disabled — the static gallery and the PDF link above will still work.
       </noscript>
     </section>
+
+    <div id="root"></div>
+
+    <script>
+      // Ensure the PDF link opens directly (bypass SPA/router that might fetch as text)
+      document.addEventListener('DOMContentLoaded', function () {
+        var el = document.getElementById('certificate-link');
+        if (!el) return;
+        el.addEventListener('click', function (ev) {
+          // open the file in a new tab via window.open to avoid in-app fetch handling
+          ev.preventDefault();
+          window.open(el.href, '_blank', 'noopener');
+        });
+      });
+    </script>
   </body>
 </html>
