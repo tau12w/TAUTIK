@@ -17,18 +17,15 @@
     <meta name="twitter:image" content="./tautik-das.jpg" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
 
-    <!-- Force static assets visible in case JS/CSS hides them -->
+    <!-- Ensure fallback gallery is visible without clobbering site styles -->
     <style>
-      /* Make sure fallback gallery images are visible even if other styles set img.hidden or opacity */
-      #static-assets, #static-assets * {
-        all: unset; /* remove inherited problematic styles */
-        box-sizing: border-box;
-      }
-      #static-assets { display:block; padding:20px; max-width:900px; margin:0 auto; font-family:Manrope,system-ui,Arial,sans-serif; }
-      #static-assets img { display:block !important; opacity:1 !important; visibility:visible !important; max-width:220px !important; height:auto !important; border-radius:8px !important; }
+      /* Do NOT use `all: unset` — that removed important layout rules and caused overlays. */
+      #static-assets { display:block; padding:20px; max-width:900px; margin:0 auto; font-family:Manrope,system-ui,Arial,sans-serif; position:relative; z-index:1; }
+      #static-assets .gallery { display:flex; gap:12px; flex-wrap:wrap; align-items:flex-start; }
       #static-assets figure { margin:0; }
+      /* Images forced visible but keep normal flow (no absolute positioning) */
+      #static-assets img { display:block !important; opacity:1 !important; visibility:visible !important; max-width:220px !important; height:auto !important; border-radius:8px !important; }
       #static-assets figcaption { font-size:0.85rem; margin-top:6px; text-align:center; }
-      #static-assets .gallery { display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
       /* PDF embed fallback styles */
       #certificate-embed { width:100%; height:600px; border:1px solid #e6e6e6; margin-top:12px; }
     </style>
