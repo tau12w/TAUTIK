@@ -32,5 +32,33 @@
   </head>
   <body>
     <div id="root"></div>
+
+    <!-- Static fallback gallery & PDF link: helps when JS references incorrect paths or for users without JS -->
+    <section id="static-assets" style="padding:20px;max-width:900px;margin:0 auto;font-family:Manrope,system-ui,Arial,sans-serif;">
+      <h2 style="font-size:1.25rem;margin-bottom:0.5rem">Portfolio images</h2>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+        <figure style="margin:0">
+          <img src="./tautik-das.jpg" alt="Tautik Das" style="max-width:220px;height:auto;display:block;border-radius:8px;" />
+          <figcaption style="font-size:0.85rem;margin-top:6px;text-align:center">Tautik Das</figcaption>
+        </figure>
+        <figure style="margin:0">
+          <img src="./finwise.jpg" alt="Finwise project" style="max-width:220px;height:auto;display:block;border-radius:8px;" />
+          <figcaption style="font-size:0.85rem;margin-top:6px;text-align:center">Finwise</figcaption>
+        </figure>
+        <figure style="margin:0">
+          <img src="./kirana.jpg" alt="Kirana project" style="max-width:220px;height:auto;display:block;border-radius:8px;" />
+          <figcaption style="font-size:0.85rem;margin-top:6px;text-align:center">Kirana</figcaption>
+        </figure>
+      </div>
+
+      <h3 style="margin-top:18px;font-size:1rem">Certificate (PDF)</h3>
+      <p style="margin:6px 0 0">
+        <a href="./css-certificate.pdf" target="_blank" rel="noopener noreferrer" style="color:#0366d6;">Open the CSS certificate (PDF)</a>
+      </p>
+
+      <noscript style="display:block;margin-top:12px;background:#fffbea;padding:10px;border-radius:6px;border:1px solid #f0e6b8">
+        JavaScript is disabled — the static gallery and the PDF link above will still work.
+      </noscript>
+    </section>
   </body>
 </html>
