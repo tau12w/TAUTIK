@@ -16,17 +16,6 @@
     <meta name="twitter:description" content="Your Vision, Built for the Web. Explore the work of student web developer Tautik Das." />
     <meta name="twitter:image" content="./tautik-das.jpg" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-
-    <style>
-      /* Targeted fallback styles only (won't reset global rules) */
-      #static-assets { display:block; padding:20px; max-width:1100px; margin:0 auto; font-family:Manrope,system-ui,Arial,sans-serif; position:relative; z-index:1; }
-      #static-assets .gallery { display:flex; gap:12px; flex-wrap:wrap; align-items:flex-start; }
-      #static-assets figure { margin:0; width:calc(33.333% - 8px); min-width:160px; }
-      #static-assets img { display:block !important; width:100% !important; height:auto !important; opacity:1 !important; visibility:visible !important; position:static !important; float:none !important; border-radius:8px !important; }
-      #static-assets figcaption { font-size:0.85rem; margin-top:6px; text-align:center; }
-      #certificate-embed { display:block; width:100%; height:600px; border:1px solid #e6e6e6; margin-top:12px; }
-    </style>
-
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -43,69 +32,5 @@
   </head>
   <body>
     <div id="root"></div>
-
-    <!-- Static fallback gallery placed AFTER the app root so it renders last and is less likely to be hidden -->
-    <section id="static-assets" aria-label="Fallback portfolio images">
-      <h2 style="font-size:1.25rem;margin-bottom:0.5rem">Portfolio images</h2>
-      <div class="gallery">
-        <figure>
-          <img src="./tautik-das.jpg" alt="Tautik Das" style="display:block;width:100%;height:auto;position:static;float:none;" />
-          <figcaption>Tautik Das</figcaption>
-        </figure>
-        <figure>
-          <img src="./finwise.jpg" alt="Finwise project" style="display:block;width:100%;height:auto;position:static;float:none;" />
-          <figcaption>Finwise</figcaption>
-        </figure>
-        <figure>
-          <img src="./kirana.jpg" alt="Kirana project" style="display:block;width:100%;height:auto;position:static;float:none;" />
-          <figcaption>Kirana</figcaption>
-        </figure>
-      </div>
-
-      <h3 style="margin-top:18px;font-size:1rem">Certificate (PDF)</h3>
-      <p style="margin:6px 0 0">
-        <a id="certificate-link" href="./css-certificate.pdf" target="_blank" rel="noopener noreferrer" download style="color:#0366d6;">Open the CSS certificate (PDF)</a>
-      </p>
-
-      <!-- Embedded PDF fallback -->
-      <object id="certificate-embed" data="./css-certificate.pdf" type="application/pdf">
-        <p>Your browser does not support embedded PDFs. <a href="./css-certificate.pdf" target="_blank">Open the PDF in a new tab</a>.</p>
-      </object>
-
-      <noscript style="display:block;margin-top:12px;background:#fffbea;padding:10px;border-radius:6px;border:1px solid #f0e6b8">
-        JavaScript is disabled — the static gallery and the PDF link above will still work.
-      </noscript>
-    </section>
-
-    <script>
-      // Force inline styles on fallback images at runtime to override any later CSS rules
-      document.addEventListener('DOMContentLoaded', function () {
-        var imgs = document.querySelectorAll('#static-assets img');
-        imgs.forEach(function (img) {
-          img.style.setProperty('display', 'block', 'important');
-          img.style.setProperty('width', '100%', 'important');
-          img.style.setProperty('height', 'auto', 'important');
-          img.style.setProperty('position', 'static', 'important');
-          img.style.setProperty('float', 'none', 'important');
-          img.style.setProperty('opacity', '1', 'important');
-          img.style.setProperty('visibility', 'visible', 'important');
-        });
-
-        // Also ensure the embedded PDF is visible
-        var embed = document.getElementById('certificate-embed');
-        if (embed) {
-          embed.style.display = 'block';
-        }
-
-        // Ensure certificate link opens in a new tab (avoid SPA interception)
-        var el = document.getElementById('certificate-link');
-        if (el) {
-          el.addEventListener('click', function (ev) {
-            ev.preventDefault();
-            window.open(el.href, '_blank', 'noopener');
-          });
-        }
-      });
-    </script>
   </body>
 </html>
